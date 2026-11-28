@@ -13,4 +13,4 @@
 
 ## 修改页面
 
-改完 `index.html` / `app.js` / `style.css` 后 commit 并 push 到 main，Pages 会在一分钟左右自动更新。
+改完 `index.html` / `app.js` / `style.css` 后 commit 并 push 到 main，Pages 会在一分钟左右自动更新。改动静态文件时记得把 `index.html` 里引用的 `?v=` 版本号加一，避免 CDN 继续提供旧缓存。
