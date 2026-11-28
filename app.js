@@ -38,7 +38,7 @@ async function gh(path, opts = {}) {
   if (cfg.token) headers['Authorization'] = 'Bearer ' + cfg.token;
   let res;
   try {
-    res = await fetch(API + path, Object.assign({}, opts, { headers }));
+    res = await fetch(API + path, Object.assign({ cache: 'no-store' }, opts, { headers }));
   } catch (e) {
     throw new Error('网络请求失败，请检查网络');
   }
