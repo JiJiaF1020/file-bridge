@@ -1,10 +1,10 @@
 # FileBridge
 
-放在 GitHub Pages 上的个人「文件传输助手」：在任何一个设备打开网页，把文件或文本发上去，其他设备打开同一页面就能看到、下载。
+放在 GitHub Pages 上的个人「文件传输助手」，界面是聊天对话流：在任何一个设备打开网页，像发消息一样发文字或文件，其他设备打开同一页面就能看到、复制、下载。
 
 - 网页部署在本仓库（公开，只包含页面代码，不含任何密钥）
-- 文件存放在数据仓库（默认私有）`file-bridge-data` 的 `files/` 目录
-- 上传/删除走 GitHub Contents API，凭证是各自设备创建的 Fine-grained Token，只保存在浏览器 localStorage
+- 每条消息（文字与文件）以对象形式存放在数据仓库（默认私有）`file-bridge-data` 的 `files/` 目录
+- 收发走 GitHub Contents API，凭证是各自设备创建的 Fine-grained Token，只保存在浏览器 localStorage
 
 ## 结构
 
