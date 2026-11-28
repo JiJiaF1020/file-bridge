@@ -236,7 +236,7 @@ async function loadFiles() {
   if (!ready()) { files = []; renderFiles(); return; }
   el.refresh.disabled = true;
   try {
-    const data = await (await gh('/repos/' + cfg.owner + '/' + cfg.repo + '/git/trees/' + encodeURIComponent(cfg.branch) + '?recursive=1')).json();
+    const data = await (await gh('/repos/' + cfg.owner + '/' + cfg.repo + '/git/trees/' + encodeURIComponent(cfg.branch) + '?recursive=1&_=' + Date.now())).json();
     files = (data.tree || [])
       .filter(t => t.type === 'blob' && t.path.indexOf('files/') === 0)
       .map(t => ({ path: t.path, name: t.path.slice(6), size: t.size, sha: t.sha }));
@@ -387,6 +387,8 @@ async function deleteFile(f) {
       body: JSON.stringify({ message: '删除 ' + f.name, sha: f.sha, branch: cfg.branch })
     });
     toast('已删除');
+    files = files.filter(x => x.path !== f.path);
+    renderFiles();
     loadFiles();
   } catch (e) {
     toast('删除失败：' + friendly(e));
