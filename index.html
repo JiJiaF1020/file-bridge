@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileBridge · 文件传输</title>
+<meta name="description" content="基于 GitHub 的个人文件传输助手">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap header-inner">
+    <h1>FileBridge</h1>
+    <span id="connBadge" class="badge"></span>
+  </div>
+  <nav class="tabs wrap" id="tabs">
+    <button data-tab="send" class="tab active">发送</button>
+    <button data-tab="files" class="tab">文件</button>
+    <button data-tab="settings" class="tab">设置</button>
+  </nav>
+</header>
+
+<main class="wrap">
+  <section id="tab-send" class="panel active">
+    <div id="sendGate" class="gate">
+      <p id="gateMsg"></p>
+      <button class="btn primary" data-goto="settings">去设置</button>
+    </div>
+    <div id="sendArea" hidden>
+      <div id="drop" class="drop">
+        <input type="file" id="fileInput" multiple hidden>
+        <p class="drop-main">点击选择文件，或拖拽到此处</p>
+        <p class="drop-sub">也可以直接按 Ctrl/⌘+V 粘贴截图或复制的文件</p>
+      </div>
+      <div class="card">
+        <h2>发送一段文本</h2>
+        <textarea id="noteText" rows="4" placeholder="要传的文字、链接、代码片段……"></textarea>
+        <div class="row-end"><button class="btn primary" id="sendNote">存为文本文件</button></div>
+      </div>
+      <div class="toolbar" id="queueBar" hidden>
+        <h2>本次上传</h2>
+        <button class="btn" id="queueClear">清空记录</button>
+      </div>
+      <div id="queue"></div>
+    </div>
+  </section>
+
+  <section id="tab-files" class="panel">
+    <div class="toolbar">
+      <h2>文件列表</h2>
+      <button class="btn" id="refresh">刷新</button>
+    </div>
+    <div id="fileList" class="list"></div>
+  </section>
+
+  <section id="tab-settings" class="panel">
+    <div class="card">
+      <h2>连接 GitHub</h2>
+      <p class="hint">
+        填一次即可，配置只保存在这台设备的浏览器里。<br>
+        Token 创建方法：打开
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>
+        → Repository access 选 <b>Only select repositories</b> → 勾选数据仓库 →
+        Permissions → Contents → <b>Read and write</b> → 生成后复制 <code>github_pat_</code> 开头的字符串。
+      </p>
+      <label for="token">Token（私有仓库必填）</label>
+      <input type="password" id="token" placeholder="github_pat_..." autocomplete="off">
+      <label for="owner">GitHub 用户名</label>
+      <input type="text" id="owner" placeholder="例如 JiJiaF1020" autocomplete="off">
+      <label for="repo">数据仓库</label>
+      <input type="text" id="repo" placeholder="file-bridge-data" autocomplete="off">
+      <div class="row-end">
+        <button class="btn danger-ghost" id="clearBtn">清除本机配置</button>
+        <button class="btn primary" id="saveBtn">保存并验证</button>
+      </div>
+      <p id="connInfo" class="hint"></p>
+    </div>
+    <div class="card">
+      <h2>说明</h2>
+      <ul class="hint">
+        <li>Token 只存在本机浏览器的 localStorage，网页本身不含任何密钥，随时可在 GitHub 上吊销。</li>
+        <li>单文件最大 50MB（GitHub 仓库硬上限为 100MB）。</li>
+        <li>文件都存在你自己的数据仓库的 files/ 目录里，随时可在「文件」页删除。</li>
+        <li>换设备使用：打开本页 → 设置 → 粘入同一枚 Token → 保存。</li>
+        <li>Token 有有效期，过期后页面会提示「Token 无效或已过期」，重新生成一枚替换即可。</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head"><span id="modalTitle"></span><button id="modalClose" class="btn">关闭</button></div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
